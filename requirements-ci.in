@@ -1,0 +1,5 @@
+# Everything the CI jobs install. Compiled with hashes into requirements-ci.txt:
+#   uv pip compile requirements-ci.in --universal --python-version 3.12 --generate-hashes -o requirements-ci.txt
+-r requirements.txt
+bandit
+pip-audit
