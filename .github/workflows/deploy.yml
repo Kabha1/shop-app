@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: "3.13"
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: "pip install --require-hashes --only-binary=:all: -r requirements-ci.txt"
       - name: Run tests
         run: pytest -v
       - name: Stamp store name and version
