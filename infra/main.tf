@@ -27,5 +27,5 @@ module "network" {
 }
 
 output "public_subnets" {
-  value = module.network.public_subnets
+  value = module.network.public_subnet_list
 }
