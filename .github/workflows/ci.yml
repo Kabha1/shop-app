@@ -4,6 +4,8 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -16,7 +18,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: "pip install --require-hashes --only-binary=:all: -r requirements-ci.txt"
       - name: Run tests
         run: pytest -v --cov=pricing --cov-branch --cov-report=term-missing --cov-report=markdown:coverage.md --cov-fail-under=100
       - name: Coverage summary
@@ -30,20 +32,20 @@ jobs:
         with:
           python-version: "3.13"
       - name: Install ruff
-        run: pip install ruff
+        run: "pip install --require-hashes --only-binary=:all: -r requirements-ci.txt"
       - name: lint
         run: ruff check .
       - name: Check formatting
         run: ruff format --check .
   security:
-     runs-on: ubuntu-latest
-     steps:
+    runs-on: ubuntu-latest
+    steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - name: Install security tools
-        run: pip install bandit pip-audit
+        run: "pip install --require-hashes --only-binary=:all: -r requirements-ci.txt"
       - name: Scan the code (Bandit)
         run: bandit -r . -x ./tests
       - name: Scan the dependencies (pip-audit)
