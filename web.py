@@ -32,7 +32,7 @@ def health():
 
 
 if __name__ == "__main__":
-    # The Dockerfile sets HOST=0.0.0.0 so the app is reachable from outside the container
+    # The Dockerfile sets HOST=0.0.0.0 so the app is reachable from outside
     app.run(
         host=os.environ.get("HOST", "127.0.0.1"),
         port=int(os.environ.get("PORT", "8000")),
