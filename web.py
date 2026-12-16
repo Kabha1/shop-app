@@ -4,10 +4,12 @@ import os
 import socket
 
 from flask import Flask, jsonify
+from flask_wtf.csrf import CSRFProtect
 
 import config
 
 app = Flask(__name__)
+csrf = CSRFProtect(app)
 
 # Settings come from the environment first, then from config.py (twelve-factor: config)
 STORE_NAME = os.environ.get("STORE_NAME", config.STORE_NAME)
@@ -30,5 +32,8 @@ def health():
 
 
 if __name__ == "__main__":
-    # 0.0.0.0 = listen on every network card of the container, not only inside it
-    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "8000")))  # nosec B104
+    # The Dockerfile sets HOST=0.0.0.0 so the app is reachable from outside the container
+    app.run(
+        host=os.environ.get("HOST", "127.0.0.1"),
+        port=int(os.environ.get("PORT", "8000")),
+    )
