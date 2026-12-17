@@ -40,3 +40,10 @@ ruff check .
 ## Tech
 
 Python · pytest · Ruff · Bandit · pip-audit · GitHub Actions · GitHub Pages · Terraform · AWS
+
+## Author
+
+Mohammed Kabha
+
+- GitHub: <https://github.com/Kabha1>
+- LinkedIn: <https://www.linkedin.com/in/muhammad-kabha-7b0a19421>
