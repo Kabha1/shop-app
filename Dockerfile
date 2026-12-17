@@ -13,6 +13,7 @@ COPY web.py config.py ./
 RUN useradd --create-home appuser
 USER appuser
 
-ENV APP_VERSION=1.1 HOST=0.0.0.0
+ARG APP_VERSION=dev
+ENV APP_VERSION=$APP_VERSION HOST=0.0.0.0
 EXPOSE 8000
 CMD ["python", "web.py"]
