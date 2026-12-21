@@ -1,7 +1,15 @@
+# What never goes into the image
 .git
 .github
-.venv
-__pycache__
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+labs/
 infra
 *.tfstate
-.env
+*.md
+compose.yaml
+Dockerfile.fat
