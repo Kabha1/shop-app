@@ -1,12 +1,22 @@
-# shop-app with its database: two services, one network, one volume.
+# shop-app in three layers: proxy (presentation), web (application), db (data).
 services:
+  proxy:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./proxy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - web
+    restart: unless-stopped
+
   web:
     build: .
-    ports:
-      - "8000:8000"
+    expose:
+      - "8000"
     environment:
       STORE_NAME: ${STORE_NAME}
-      APP_VERSION: "2.0"
+      APP_VERSION: "2.1"
       DB_HOST: db
       DB_NAME: ${DB_NAME}
       DB_USER: ${DB_USER}
@@ -33,13 +43,6 @@ services:
       retries: 20
       start_period: 30s
     restart: unless-stopped
-
-  adminer:
-    image: adminer:4.8.1
-    ports:
-      - "8081:8080"
-    depends_on:
-      - db
 
 volumes:
   dbdata:
