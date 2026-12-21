@@ -1,5 +1,5 @@
 Flask==3.1.3
 Flask-WTF
-PyMySQL==1.1.2
+PyMySQL==1.2.4
 cryptography==51.0.1
 gunicorn==23.0.0
