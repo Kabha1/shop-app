@@ -25,7 +25,7 @@ REVIEWS_URL = os.environ.get("REVIEWS_URL", "")  # e.g. http://reviews:8001
 SHOW_STOCK = os.environ.get("SHOW_STOCK", "off") == "on"
 
 # Lab 39: change this line, then build version 3.1
-TAGLINE = "Fast delivery to every city."
+TAGLINE = "Free delivery on orders over 200 ILS."
 
 # Two fixed queries, so no SQL is ever built from a string
 QUERY_WITH_STOCK = "SELECT name, price, stock FROM products ORDER BY id"
