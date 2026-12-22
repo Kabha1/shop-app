@@ -13,3 +13,8 @@ infra
 *.md
 compose.yaml
 Dockerfile.fat
+reviews/
+proxy/
+backups/
+*.sql
+watch.sh
