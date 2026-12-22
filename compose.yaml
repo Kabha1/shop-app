@@ -26,9 +26,13 @@ services:
       - reviews
     restart: unless-stopped
 
+  # Lab 40: the next release goes to the idle colour. Same image, the stock feature switched on.
   web-blue:
     <<: *web
-    image: shop-web:3.0
+    image: shop-web:3.1
+    environment:
+      <<: *web-env
+      SHOW_STOCK: "on"
 
   web-green:
     <<: *web
