@@ -7,3 +7,4 @@ Flask-WTF
 PyMySQL==1.2.4
 cryptography==51.0.1
 gunicorn==23.0.0
+redis==5.2.1

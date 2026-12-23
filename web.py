@@ -1,4 +1,4 @@
-"""shop-app web, Session 14: products from MySQL, reviews from the reviews service."""
+"""shop-app web, Homework 14: products from Redis or MySQL, reviews from a service."""
 
 import json
 import os
@@ -6,6 +6,7 @@ import socket
 import urllib.request
 
 import pymysql
+import redis
 from flask import Flask, jsonify
 from flask_wtf.csrf import CSRFProtect
 
@@ -23,6 +24,13 @@ REVIEWS_URL = os.environ.get("REVIEWS_URL", "")  # e.g. http://reviews:8001
 
 # A feature flag: the stock code ships switched off (Lab 40 switches it on)
 SHOW_STOCK = os.environ.get("SHOW_STOCK", "off") == "on"
+
+# The cache layer: Redis keeps the products for a few seconds (no value = no cache)
+REDIS_HOST = os.environ.get("REDIS_HOST")  # e.g. "cache"
+CACHE_SECONDS = int(os.environ.get("CACHE_SECONDS", "30"))
+cache = (
+    redis.Redis(host=REDIS_HOST, port=6379, socket_timeout=0.5) if REDIS_HOST else None
+)
 
 # Lab 39: change this line, then build version 3.1
 TAGLINE = "Free delivery on orders over 200 ILS."
@@ -48,6 +56,27 @@ def get_products():
         with connection.cursor() as cursor:
             cursor.execute(QUERY_WITH_STOCK if SHOW_STOCK else QUERY_WITHOUT_STOCK)
             return cursor.fetchall()
+
+
+def get_products_cached():
+    """Ask the cache first; on a miss, ask MySQL and keep the answer for CACHE_SECONDS.
+
+    Returns (products, source). The cache is optional: if Redis is down, go to MySQL.
+    """
+    if cache is not None:
+        try:
+            cached = cache.get("products")
+            if cached is not None:
+                return json.loads(cached), "cache"
+        except redis.RedisError:
+            pass
+    products = get_products()
+    if cache is not None and products is not None:
+        try:
+            cache.set("products", json.dumps(products, default=str), ex=CACHE_SECONDS)
+        except redis.RedisError:
+            pass
+    return products, "database"
 
 
 def get_reviews():
@@ -78,7 +107,7 @@ def home():
         f"<p>Served by container {socket.gethostname()} · version {APP_VERSION}</p>"
     )
     try:
-        products = get_products()
+        products, source = get_products_cached()
     except pymysql.MySQLError as error:
         return page + f"<p>Database error: {error.args[-1]}</p>", 503
     if products is None:
@@ -86,6 +115,7 @@ def home():
     else:
         rows = "".join(product_line(p) for p in products)
         page += f"<h2>Products ({len(products)})</h2><ul>{rows}</ul>"
+        page += f"<p>Products from the {source}.</p>"
 
     reviews = get_reviews()
     if reviews is None:
