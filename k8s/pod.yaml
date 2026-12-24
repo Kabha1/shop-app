@@ -1,0 +1,18 @@
+# Lab 42: shop-web as a single Pod.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: shop-web
+  labels:
+    app: shop-web
+    part-of: shop-app
+spec:
+  containers:
+    - name: web
+      image: kabha2006/shop-web:3.1
+      ports:
+        - containerPort: 8000
+      env:
+        - name: STORE_NAME
+          value: "Shop App on Kubernetes"
+
