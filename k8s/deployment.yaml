@@ -1,0 +1,28 @@
+# Lab 43: three copies of shop-web, kept alive by a Deployment.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-web
+  labels:
+    app: shop-web
+    part-of: shop-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: shop-web        # the Pods this Deployment owns...
+  template:
+    metadata:
+      labels:
+        app: shop-web      # ...must carry this label
+        part-of: shop-app
+    spec:
+      containers:
+        - name: web
+          image: kabha2006/shop-web:3.1
+          ports:
+            - containerPort: 8000
+          env:
+            - name: STORE_NAME
+              value: "Shop App on Kubernetes"
+
