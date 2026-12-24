@@ -1,0 +1,9 @@
+# Session 15: a Kubernetes cluster named "shop" with one control plane and two workers.
+# Every "node" is a Docker container in your codespace.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: shop
+nodes:
+- role: control-plane
+- role: worker
+- role: worker
