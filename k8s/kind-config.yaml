@@ -1,9 +1,16 @@
-# Session 15: a Kubernetes cluster named "shop" with one control plane and two workers.
-# Every "node" is a Docker container in your codespace.
+# Session 16: the "shop" cluster again, now with doors to the outside.
+# extraPortMappings: codespace port (hostPort) -> port on the control-plane node (containerPort).
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 name: shop
 nodes:
-- role: control-plane
-- role: worker
-- role: worker
+  - role: control-plane
+    extraPortMappings:
+      - containerPort: 30080   # the gateway, HTTP (Labs 45 and 46)
+        hostPort: 8080
+      - containerPort: 30081   # a plain NodePort (Lab 45)
+        hostPort: 8081
+      - containerPort: 30443   # the gateway, HTTPS (Session 17)
+        hostPort: 8443
+  - role: worker
+  - role: worker

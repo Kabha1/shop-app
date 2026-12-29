@@ -1,0 +1,25 @@
+# The reviews service. One copy: each Pod still keeps its own data (Session 17 fixes that).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reviews
+  namespace: shop
+  labels:
+    app: reviews
+    part-of: shop-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: reviews
+  template:
+    metadata:
+      labels:
+        app: reviews
+        part-of: shop-app
+    spec:
+      containers:
+        - name: reviews
+          image: kabha2006/shop-reviews:1.0
+          ports:
+            - containerPort: 8001

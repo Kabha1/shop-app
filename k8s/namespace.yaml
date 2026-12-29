@@ -1,0 +1,7 @@
+# A namespace for everything that belongs to shop-app (the same as in Homework 15).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: shop
+  labels:
+    part-of: shop-app

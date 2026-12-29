@@ -1,0 +1,16 @@
+# Lab 44: a stable name and address for the shop-web Pods.
+apiVersion: v1
+kind: Service
+metadata:
+  name: shop-web
+  namespace: shop
+  labels:
+    app: shop-web
+    part-of: shop-app
+spec:
+  type: ClusterIP
+  selector:
+    app: shop-web
+  ports:
+    - port: 80             # callers use http://shop-web
+      targetPort: 8000     # gunicorn listens here
