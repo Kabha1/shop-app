@@ -1,0 +1,30 @@
+# shop-web in the shop namespace, three copies.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-web
+  namespace: shop
+  labels:
+    app: shop-web
+    part-of: shop-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: shop-web
+  template:
+    metadata:
+      labels:
+        app: shop-web
+        part-of: shop-app
+    spec:
+      containers:
+        - name: web
+          image: kabha2006/shop-web:3.1
+          ports:
+            - containerPort: 8000
+          env:
+            - name: STORE_NAME
+              value: "Shop App on Kubernetes"
+            - name: REVIEWS_URL
+              value: "http://reviews:8001"
