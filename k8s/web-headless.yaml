@@ -1,0 +1,12 @@
+# Homework 16, bonus: a headless Service. No virtual IP: DNS answers with the Pod IPs themselves.
+apiVersion: v1
+kind: Service
+metadata:
+  name: shop-web-headless
+  namespace: shop
+spec:
+  clusterIP: None
+  selector:
+    app: shop-web
+  ports:
+    - port: 8000

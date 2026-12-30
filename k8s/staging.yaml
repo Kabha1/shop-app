@@ -1,0 +1,62 @@
+# Homework 16: a staging shop in its own namespace.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: staging
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-web
+  namespace: staging
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: shop-web
+  template:
+    metadata:
+      labels:
+        app: shop-web
+    spec:
+      containers:
+        - name: web
+          image: kabha2006/shop-web:3.2
+          ports:
+            - containerPort: 8000
+          env:
+            - name: STORE_NAME
+              value: "Shop App STAGING"
+            - name: REVIEWS_URL
+              value: "http://reviews.shop:8001"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shop-web
+  namespace: staging
+spec:
+  selector:
+    app: shop-web
+  ports:
+    - port: 80
+      targetPort: 8000
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: staging
+  namespace: staging
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: staging.shop.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: shop-web
+                port:
+                  number: 80
