@@ -1,4 +1,4 @@
-# Lab 44: a stable name and address for the shop-web Pods.
+# Homework 16: the Service sends customers to ONE colour, chosen by the selector.
 apiVersion: v1
 kind: Service
 metadata:
@@ -11,6 +11,7 @@ spec:
   type: ClusterIP
   selector:
     app: shop-web
+    color: green           # change to green to release
   ports:
     - port: 80
       targetPort: 8000

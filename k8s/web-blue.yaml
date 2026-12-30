@@ -1,0 +1,33 @@
+# Homework 16: the blue colour, version 3.1.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-web-blue
+  namespace: shop
+  labels:
+    app: shop-web
+    color: blue
+    part-of: shop-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: shop-web
+      color: blue
+  template:
+    metadata:
+      labels:
+        app: shop-web
+        color: blue
+        part-of: shop-app
+    spec:
+      containers:
+        - name: web
+          image: kabha2006/shop-web:3.1
+          ports:
+            - containerPort: 8000
+          env:
+            - name: STORE_NAME
+              value: "Shop App on Kubernetes"
+            - name: REVIEWS_URL
+              value: "http://reviews:8001"

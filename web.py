@@ -33,7 +33,7 @@ cache = (
 )
 
 # Lab 39: change this line, then build version 3.1
-TAGLINE = "Free delivery on orders over 200 ILS."
+TAGLINE = "New arrivals every week."
 
 # Two fixed queries, so no SQL is ever built from a string
 QUERY_WITH_STOCK = "SELECT name, price, stock FROM products ORDER BY id"
