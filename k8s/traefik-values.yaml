@@ -1,0 +1,9 @@
+# Lab 45: our settings for the Traefik Helm chart. Everything else keeps the chart's defaults.
+service:
+  spec:
+    type: NodePort         # kind has no cloud load balancer
+ports:
+  web:
+    nodePort: 30080        # codespace port 8080
+  websecure:
+    nodePort: 30443        # codespace port 8443 (Session 17)

@@ -1,0 +1,16 @@
+# Lab 45: the same Pods, through a port opened on every node.
+apiVersion: v1
+kind: Service
+metadata:
+  name: shop-web-nodeport
+  namespace: shop
+  labels:
+    part-of: shop-app
+spec:
+  type: NodePort
+  selector:
+    app: shop-web
+  ports:
+    - port: 80
+      targetPort: 8000
+      nodePort: 30081      # 30000 to 32767, open on every node
