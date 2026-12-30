@@ -7,5 +7,3 @@ ports:
     nodePort: 30080        # codespace port 8080
   websecure:
     nodePort: 30443        # codespace port 8443 (Session 17)
-deployment:
-  replicas: 2
