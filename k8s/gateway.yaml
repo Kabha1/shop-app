@@ -1,0 +1,21 @@
+# Lab 49: the door. In a company the platform team owns this file.
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: shop-gateway
+  namespace: shop
+  labels:
+    part-of: shop-app
+spec:
+  gatewayClassName: traefik      # which controller must build this door
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 8000                 # Traefik own port for HTTP (codespace 8080)
+    - name: https
+      protocol: HTTPS
+      port: 8443                 # Traefik own port for HTTPS (codespace 8443)
+      tls:
+        mode: Terminate          # decrypt here, plain HTTP inside the cluster
+        certificateRefs:
+          - name: shop-tls
