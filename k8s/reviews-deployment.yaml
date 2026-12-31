@@ -1,4 +1,4 @@
-# The reviews service. One copy: each Pod still keeps its own data.
+# Lab 48: the reviews service, with its SQLite file on a volume.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -8,7 +8,9 @@ metadata:
     app: reviews
     part-of: shop-app
 spec:
-  replicas: 2
+  replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: reviews
@@ -18,8 +20,17 @@ spec:
         app: reviews
         part-of: shop-app
     spec:
+      securityContext:
+        fsGroup: 10001 # lets user/group 10001 write to the volume
       containers:
         - name: reviews
           image: kabha2006/shop-reviews:1.0
           ports:
             - containerPort: 8001
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: reviews-data

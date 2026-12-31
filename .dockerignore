@@ -18,3 +18,7 @@ proxy/
 backups/
 *.sql
 watch.sh
+**/*.env
+k8s/
+certs/
+

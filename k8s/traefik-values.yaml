@@ -7,3 +7,8 @@ ports:
     nodePort: 30080        # codespace port 8080
   websecure:
     nodePort: 30443        # codespace port 8443 (Session 17)
+providers:
+  kubernetesGateway:
+    enabled: true          # understand the Gateway API too
+gateway:
+  enabled: false           # we write our own Gateway in k8s/gateway.yaml
