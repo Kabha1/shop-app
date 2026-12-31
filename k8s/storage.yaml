@@ -1,0 +1,28 @@
+# Lab 48: two requests for disk space that live longer than any Pod.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mysql-data
+  namespace: shop
+  labels:
+    part-of: shop-app
+spec:
+  accessModes:
+    - ReadWriteOnce # one node at a time
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: reviews-data
+  namespace: shop
+  labels:
+    part-of: shop-app
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 100Mi

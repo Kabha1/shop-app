@@ -1,0 +1,14 @@
+# Lab 47: the shop's settings, in one place, outside the Deployment. No passwords here.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: shop-config
+  namespace: shop
+  labels:
+    part-of: shop-app
+data: # every value is text, so numbers and on/off need quotes
+  STORE_NAME: "kabha Shop App on Kubernetes"
+  CURRENCY: "ILS"
+  REVIEWS_URL: "http://reviews:8001"
+  DB_HOST: "db" # the name of the MySQL Service 
+  DB_NAME: "shop"
